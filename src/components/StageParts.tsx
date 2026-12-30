@@ -12,15 +12,17 @@ interface CardVisualProps {
   active?: boolean;
 }
 
+const MONO = 'var(--font-mono)';
+
 /** Inner artwork of a card, centred on (0, 0). Reused by live + baked stages. */
 export function CardVisual({ card, active = false }: CardVisualProps) {
   const { label, color, w, h, mass } = card;
   const short = Math.min(w, h);
-  const fs = Math.min(30, Math.max(15, short * 0.17));
-  const small = Math.min(10, Math.max(7.5, short * 0.047));
-  const inset = Math.min(18, short * 0.09);
-  const compact = h < 110;
-  const rx = Math.min(20, short * 0.14);
+  const fs = Math.min(32, Math.max(16, short * 0.18));
+  const small = Math.min(11.5, Math.max(9.5, short * 0.052));
+  const inset = Math.min(18, short * 0.095);
+  const compact = h < 96;
+  const rx = Math.min(18, short * 0.13);
   const left = -w / 2 + inset;
   const top = -h / 2 + inset;
 
@@ -32,10 +34,10 @@ export function CardVisual({ card, active = false }: CardVisualProps) {
         width={w}
         height={h}
         rx={rx}
-        fill={active ? '#181c26' : '#11141b'}
+        fill={active ? 'var(--color-raised)' : 'var(--color-stage)'}
         stroke={color}
-        strokeOpacity={active ? 0.95 : 0.48}
-        strokeWidth={active ? 2 : 1.2}
+        strokeOpacity={active ? 1 : 0.55}
+        strokeWidth={active ? 2 : 1.25}
       />
       <rect
         x={-w / 2 + 2}
@@ -44,91 +46,31 @@ export function CardVisual({ card, active = false }: CardVisualProps) {
         height={h - 4}
         rx={Math.max(2, rx - 2)}
         fill={color}
-        opacity={active ? 0.1 : 0.045}
-      />
-      <circle cx={w * 0.26} cy={h * 0.2} r={short * 0.3} fill={color} opacity={0.045} />
-      <line
-        x1={-w / 2 + rx + 6}
-        y1={-h / 2 + 1.2}
-        x2={w / 2 - rx - 6}
-        y2={-h / 2 + 1.2}
-        stroke="#ffffff"
-        strokeOpacity={0.16}
-        strokeWidth={1}
+        opacity={active ? 0.14 : 0.07}
       />
 
-      {/* signal LED + big card letter */}
-      <circle cx={left + 4} cy={top + fs * 0.6} r={Math.min(4.5, fs * 0.17)} fill={color} />
+      {/* Card letter and its mass readout, both in the mono face. */}
       <text
-        x={left + 14}
-        y={top + fs}
-        fill="#f4f4f5"
-        fontFamily="'JetBrains Mono', ui-monospace, monospace"
+        x={left}
+        y={top + fs * 0.86}
+        fill="var(--color-ink)"
+        style={{ fontFamily: MONO }}
         fontSize={fs}
-        fontWeight={700}
-        letterSpacing={-0.5}
+        fontWeight={600}
+        letterSpacing={-1}
       >
         {label}
       </text>
-
-      {/* grip dots */}
-      {[0, 1, 2].map((i) => (
-        <circle
-          key={i}
-          cx={w / 2 - inset - 3}
-          cy={-h / 2 + inset + 4 + i * Math.min(7, short * 0.05)}
-          r={1.35}
-          fill="#ffffff"
-          opacity={0.24}
-        />
-      ))}
-
-      {compact ? (
-        <text
-          x={left}
-          y={h / 2 - inset - 1}
-          fill="#ffffff"
-          fillOpacity={0.62}
-          fontFamily="'JetBrains Mono', ui-monospace, monospace"
-          fontSize={small}
-          letterSpacing={1.1}
-        >
-          CARD {label}
-          <tspan fill={color} fillOpacity={0.95}>{` · M ${mass.toFixed(1)}`}</tspan>
-        </text>
-      ) : (
-        <>
-          <text
-            x={left}
-            y={h / 2 - inset - small * 2}
-            fill="#ffffff"
-            fillOpacity={0.55}
-            fontFamily="'JetBrains Mono', ui-monospace, monospace"
-            fontSize={small}
-            letterSpacing={1.4}
-          >
-            CARD {label}
-          </text>
-          <text
-            x={left}
-            y={h / 2 - inset}
-            fill={color}
-            fillOpacity={0.95}
-            fontFamily="'JetBrains Mono', ui-monospace, monospace"
-            fontSize={small}
-            letterSpacing={1.1}
-            fontWeight={600}
-          >
-            MASS {mass.toFixed(2)}
-          </text>
-        </>
-      )}
-
-      {/* baseline tick marks */}
-      <g opacity={0.3} stroke="#ffffff" strokeWidth={1}>
-        <line x1={-w / 2 + inset} y1={h / 2 - 2.2} x2={-w / 2 + inset + 12} y2={h / 2 - 2.2} />
-        <line x1={w / 2 - inset - 12} y1={h / 2 - 2.2} x2={w / 2 - inset} y2={h / 2 - 2.2} />
-      </g>
+      <text
+        x={left}
+        y={compact ? h / 2 - inset + small * 0.5 : h / 2 - inset}
+        fill={color}
+        style={{ fontFamily: MONO }}
+        fontSize={small}
+        fontWeight={500}
+      >
+        mass {mass.toFixed(2)}
+      </text>
     </g>
   );
 }
@@ -145,16 +87,6 @@ export interface TetherItem {
 
 /** Spring tethers from each resting anchor to the card's live position. */
 export function TetherLayer({ items }: { items: TetherItem[] }) {
-  const Arrow = ({ x, y, color, active }: { x: number; y: number; color: string; active?: boolean }) => (
-    <g>
-      <circle cx={x} cy={y} r={4.5} fill="#0c0e13" stroke={color} strokeOpacity={active ? 0.95 : 0.55} strokeWidth={1.2} />
-      <circle cx={x} cy={y} r={1.4} fill={color} fillOpacity={active ? 1 : 0.7} />
-      <line x1={x - 9} y1={y} x2={x - 6} y2={y} stroke={color} strokeOpacity={0.4} strokeWidth={1} />
-      <line x1={x + 6} y1={y} x2={x + 9} y2={y} stroke={color} strokeOpacity={0.4} strokeWidth={1} />
-      <line x1={x} y1={y - 9} x2={x} y2={y - 6} stroke={color} strokeOpacity={0.4} strokeWidth={1} />
-      <line x1={x} y1={y + 6} x2={x} y2={y + 9} stroke={color} strokeOpacity={0.4} strokeWidth={1} />
-    </g>
-  );
   return (
     <g>
       {items.map((t) => {
@@ -162,33 +94,29 @@ export function TetherLayer({ items }: { items: TetherItem[] }) {
         return (
           <g key={t.id}>
             {dist > 1.5 && (
-              <>
-                <line
-                  x1={t.ax}
-                  y1={t.ay}
-                  x2={t.x}
-                  y2={t.y}
-                  stroke={t.color}
-                  strokeOpacity={t.active ? 0.7 : 0.24}
-                  strokeWidth={t.active ? 1.5 : 1}
-                  strokeDasharray={t.active ? '4 4' : '2 5'}
-                  strokeLinecap="round"
-                  vectorEffect="non-scaling-stroke"
-                />
-                <line
-                  x1={t.ax}
-                  y1={t.ay}
-                  x2={t.x}
-                  y2={t.y}
-                  stroke={t.color}
-                  strokeOpacity={t.active ? 0.22 : 0.06}
-                  strokeWidth={t.active ? 6 : 3}
-                  strokeLinecap="round"
-                  vectorEffect="non-scaling-stroke"
-                />
-              </>
+              <line
+                x1={t.ax}
+                y1={t.ay}
+                x2={t.x}
+                y2={t.y}
+                stroke={t.color}
+                strokeOpacity={t.active ? 0.85 : 0.34}
+                strokeWidth={t.active ? 1.6 : 1.1}
+                strokeDasharray={t.active ? '4 4' : '2 5'}
+                strokeLinecap="round"
+                vectorEffect="non-scaling-stroke"
+              />
             )}
-            <Arrow x={t.ax} y={t.ay} color={t.color} active={t.active} />
+            <circle
+              cx={t.ax}
+              cy={t.ay}
+              r={4.5}
+              fill="var(--color-stage)"
+              stroke={t.color}
+              strokeOpacity={t.active ? 1 : 0.55}
+              strokeWidth={1.2}
+            />
+            <circle cx={t.ax} cy={t.ay} r={1.5} fill={t.color} fillOpacity={t.active ? 1 : 0.7} />
           </g>
         );
       })}
@@ -204,7 +132,7 @@ export interface VelocityItem {
   vy: number;
 }
 
-/** Faint cyan velocity vector, shown only while the card is actually moving. */
+/** Velocity vector, shown only while the card is actually moving. */
 export function VelocityLayer({ items }: { items: VelocityItem[] }) {
   return (
     <g>
@@ -230,21 +158,19 @@ export function VelocityLayer({ items }: { items: VelocityItem[] }) {
               y1={sy}
               x2={hx}
               y2={hy}
-              stroke="#5ad1e6"
+              stroke="var(--color-velocity)"
               strokeWidth={1.8}
               strokeLinecap="round"
               vectorEffect="non-scaling-stroke"
             />
-            <polygon points={`${ex},${ey} ${hx + px},${hy + py} ${hx - px},${hy - py}`} fill="#5ad1e6" />
-            <circle cx={sx} cy={sy} r={2.4} fill="#5ad1e6" />
+            <polygon
+              points={`${ex},${ey} ${hx + px},${hy + py} ${hx - px},${hy - py}`}
+              fill="var(--color-velocity)"
+            />
+            <circle cx={sx} cy={sy} r={2.4} fill="var(--color-velocity)" />
           </g>
         );
       })}
     </g>
   );
 }
-
-export const STAGE_LABEL_STYLE = {
-  fontFamily: "'JetBrains Mono', ui-monospace, monospace",
-  letterSpacing: '0.16em',
-} as const;

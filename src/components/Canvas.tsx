@@ -93,7 +93,7 @@ export default function Canvas({ bodies, recording, recordMs, onDragStart, onDra
 
   const endDrag = (e: React.PointerEvent<SVGSVGElement>) => {
     const drag = dragRef.current;
-    if (!drag) return;
+    if (!drag || e.pointerId !== drag.pointerId) return;
     const body = bodies.find((b) => b.id === drag.id);
     if (body) {
       // A held-still pointer should not fling the card on release.
@@ -115,11 +115,8 @@ export default function Canvas({ bodies, recording, recordMs, onDragStart, onDra
   };
 
   return (
-    <div className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-ink-950">
-      <div className="dot-grid absolute inset-0" />
-      <div className="scanline pointer-events-none absolute inset-0 opacity-60" />
-      {/* vignette */}
-      <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_90px_28px_rgba(8,9,12,0.85)]" />
+    <div className="relative overflow-hidden rounded-[10px] border border-line bg-stage">
+      <div className="dot-grid pointer-events-none absolute inset-0" aria-hidden="true" />
 
       <svg
         ref={svgRef}
@@ -130,7 +127,7 @@ export default function Canvas({ bodies, recording, recordMs, onDragStart, onDra
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         role="application"
-        aria-label="Physics stage — drag a card and release to record its motion"
+        aria-label="Physics stage. Drag a card and release to record its motion."
       >
         <TetherLayer
           items={bodies.map((b) => ({
@@ -159,7 +156,10 @@ export default function Canvas({ bodies, recording, recordMs, onDragStart, onDra
             style={{ cursor: dragId === b.id ? 'grabbing' : 'grab' }}
             onPointerDown={(e) => handleDown(e, b)}
           >
-            <g transform={`rotate(${b.angle.toFixed(2)})`} style={{ filter: 'drop-shadow(0 12px 16px rgba(0,0,0,0.5))' }}>
+            <g
+              transform={`rotate(${b.angle.toFixed(2)})`}
+              style={{ filter: 'drop-shadow(0 10px 14px var(--color-shadow))' }}
+            >
               <CardVisual
                 card={{ id: b.id, label: b.label, color: b.color, w: b.w, h: b.h, mass: b.mass }}
                 active={dragId === b.id}
@@ -169,34 +169,34 @@ export default function Canvas({ bodies, recording, recordMs, onDragStart, onDra
         ))}
       </svg>
 
-      {/* stage HUD */}
-      <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-2">
+      {/* Stage status sits over the grid, never over a card. */}
+      <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap items-center gap-2">
         {recording ? (
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-rose-400/30 bg-rose-500/10 px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-rose-200 backdrop-blur-sm">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-rose-400 shadow-[0_0_8px_2px_rgba(251,113,133,0.7)]" />
-            Rec {(recordMs / 1000).toFixed(2)}s
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-rec bg-rec-soft px-2.5 py-1 text-xs font-medium text-rec">
+            <span className="h-1.5 w-1.5 rounded-full bg-rec motion-safe:animate-pulse" />
+            Recording <span className="font-mono tabular-nums">{(recordMs / 1000).toFixed(2)}</span> s
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-ink-950/70 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400 backdrop-blur-sm">
-            <span className="h-1.5 w-1.5 rounded-full bg-acid/80" />
-            Live · 60 Hz
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-line bg-stage px-2.5 py-1 text-xs font-medium text-muted">
+            <span className="h-1.5 w-1.5 rounded-full bg-signal" />
+            Live at 60 Hz
           </span>
         )}
         {dragId && (
-          <span className="rounded-md border border-acid/30 bg-acid/10 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-acid backdrop-blur-sm">
+          <span className="rounded-md border border-signal bg-signal-soft px-2.5 py-1 text-xs font-medium text-signal">
             Release to bake
           </span>
         )}
       </div>
-      <div className="pointer-events-none absolute right-3 top-3 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-600">
+      <div className="pointer-events-none absolute right-3 top-3 font-mono text-[11px] tabular-nums text-faint">
         {STAGE_W} × {STAGE_H}
       </div>
       <div
-        className={`pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/10 bg-ink-950/80 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400 backdrop-blur-sm transition-opacity duration-200 ${
+        className={`pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-line bg-stage px-3 py-1 text-xs text-muted transition-opacity duration-200 ${
           dragId || recording ? 'opacity-0' : 'opacity-100'
         }`}
       >
-        Drag a card · release to record &amp; bake
+        Drag a card, then release to record and bake
       </div>
     </div>
   );

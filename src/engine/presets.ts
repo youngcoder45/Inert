@@ -1,6 +1,16 @@
 import type { BodySeed, Preset, SimConfig } from '../types/physics';
 
-export const PALETTE = ['#c6f24e', '#5ad1e6', '#f5a524', '#ff7a66', '#b69cff', '#7ee787', '#f472b6', '#facc15'];
+/** Card colours are design tokens declared in src/index.css and mirrored in the standalone export. */
+export const PALETTE = [
+  'var(--card-a)',
+  'var(--card-b)',
+  'var(--card-c)',
+  'var(--card-d)',
+  'var(--card-e)',
+  'var(--card-f)',
+  'var(--card-g)',
+  'var(--card-h)',
+];
 
 export const CARD_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
@@ -94,28 +104,28 @@ export const PRESETS: Preset[] = [
   makePreset(
     'bento',
     'Bento Recoil',
-    '4 cards · AABB · bouncy anchors',
+    'Four cards, AABB collisions, bouncy anchors',
     bentoBodies,
     { stiffness: 130, gravity: 180, damping: 0.94, repel: 0.65, collision: 'aabb' },
   ),
   makePreset(
     'stack',
     'Magnetic Stack',
-    '4 bars · Circle · tight damped column',
+    'Four bars, circle collision, a tight damped column',
     stackBodies,
     { stiffness: 175, gravity: 70, damping: 0.94, repel: 0.78, collision: 'circle' },
   ),
   makePreset(
     'fan',
     'Card Fan',
-    '4 cards · Circle · wide arc',
+    'Four cards, circle collision, a wide arc',
     fanBodies,
     { stiffness: 150, gravity: 220, damping: 0.944, repel: 0.6, collision: 'circle' },
   ),
   makePreset(
     'jelly',
     'Jelly Grid',
-    '6 cards · AABB · soft and squishy',
+    'Six cards, AABB collisions, soft and squishy',
     gridBodies,
     { stiffness: 112, gravity: 240, damping: 0.935, repel: 0.72, collision: 'aabb' },
   ),

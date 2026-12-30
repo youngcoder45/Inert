@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import type { CollisionMode, SimConfig } from '../types/physics';
 
 export interface RosterItem {
@@ -25,7 +25,7 @@ interface SliderProps {
   hint?: string;
   minLabel?: string;
   maxLabel?: string;
-  labelNode?: React.ReactNode;
+  labelNode?: ReactNode;
   onChange: (value: number) => void;
 }
 
@@ -47,8 +47,8 @@ function Slider({
   return (
     <label className="block">
       <div className="flex items-baseline justify-between gap-2">
-        {labelNode ?? <span className="eyebrow">{label}</span>}
-        <span className="font-mono text-xs font-semibold tabular-nums text-zinc-100">{display}</span>
+        {labelNode ?? <span className="text-[13px] text-muted">{label}</span>}
+        <span className="font-mono text-xs font-medium tabular-nums text-ink">{display}</span>
       </div>
       <input
         type="range"
@@ -62,9 +62,9 @@ function Slider({
         style={{ '--fill': `${pct}%`, '--accent': accent } as CSSProperties}
       />
       {(minLabel || maxLabel || hint) && (
-        <div className="mt-0.5 flex items-center justify-between gap-2 font-mono text-[9px] uppercase tracking-wider text-zinc-600">
+        <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-faint">
           <span>{minLabel}</span>
-          <span className="truncate text-zinc-500">{hint}</span>
+          <span className="truncate">{hint}</span>
           <span>{maxLabel}</span>
         </div>
       )}
@@ -72,27 +72,30 @@ function Slider({
   );
 }
 
-const COLLISION_MODES: Array<{ id: CollisionMode; label: string; glyph: string }> = [
-  { id: 'aabb', label: 'AABB', glyph: '▭' },
-  { id: 'circle', label: 'Circle', glyph: '◯' },
+const COLLISION_MODES: Array<{ id: CollisionMode; label: string }> = [
+  { id: 'aabb', label: 'AABB' },
+  { id: 'circle', label: 'Circle' },
 ];
+
+const SIGNAL = 'var(--color-signal)';
 
 export default function SynthPanel({ config, roster, onConfigChange, onMassChange }: SynthPanelProps) {
   return (
-    <section className="panel p-4 sm:p-5" aria-label="Physics synth controls">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <section className="panel p-4 sm:p-5" aria-label="Physics controls">
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <div className="eyebrow flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-acid" />
-            Synth · physics parameters
-          </div>
-          <p className="mt-1 text-xs text-zinc-500">
-            Tune like an instrument — every change rewrites the next take.
-          </p>
+          <h2 className="font-display text-[15px] font-semibold text-ink">Physics controls</h2>
+          <p className="mt-0.5 text-xs text-muted">Every change rewrites the next take.</p>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="eyebrow">Collision</span>
-          <div className="inline-flex rounded-lg border border-white/10 bg-ink-950/60 p-0.5">
+        <div className="flex items-center gap-3">
+          <span className="text-xs text-faint" id="collision-label">
+            Collision
+          </span>
+          <div
+            className="inline-flex rounded-[var(--radius-control)] border border-line bg-ground p-0.5"
+            role="group"
+            aria-labelledby="collision-label"
+          >
             {COLLISION_MODES.map((mode) => {
               const active = config.collision === mode.id;
               return (
@@ -100,12 +103,11 @@ export default function SynthPanel({ config, roster, onConfigChange, onMassChang
                   key={mode.id}
                   type="button"
                   onClick={() => onConfigChange({ collision: mode.id })}
-                  className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider transition-colors ${
-                    active ? 'bg-acid text-ink-950' : 'text-zinc-400 hover:text-white'
-                  }`}
                   aria-pressed={active}
+                  className={`h-7 rounded-md px-3 text-xs font-medium transition-colors duration-150 ${
+                    active ? 'bg-signal text-signal-ink' : 'text-muted hover:text-ink'
+                  }`}
                 >
-                  <span aria-hidden>{mode.glyph}</span>
                   {mode.label}
                 </button>
               );
@@ -114,7 +116,7 @@ export default function SynthPanel({ config, roster, onConfigChange, onMassChang
         </div>
       </div>
 
-      <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
+      <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
         <Slider
           label="Stiffness"
           value={config.stiffness}
@@ -122,8 +124,8 @@ export default function SynthPanel({ config, roster, onConfigChange, onMassChang
           max={320}
           step={1}
           display={String(Math.round(config.stiffness))}
-          accent="#c6f24e"
-          hint="anchor spring k"
+          accent={SIGNAL}
+          hint="anchor spring"
           minLabel="soft"
           maxLabel="rigid"
           onChange={(v) => onConfigChange({ stiffness: v })}
@@ -135,9 +137,9 @@ export default function SynthPanel({ config, roster, onConfigChange, onMassChang
           max={900}
           step={10}
           display={`${Math.round(config.gravity)} px/s²`}
-          accent="#5ad1e6"
+          accent={SIGNAL}
           hint="downward pull"
-          minLabel="zero-g"
+          minLabel="zero g"
           maxLabel="heavy"
           onChange={(v) => onConfigChange({ gravity: v })}
         />
@@ -148,8 +150,8 @@ export default function SynthPanel({ config, roster, onConfigChange, onMassChang
           max={0.99}
           step={0.001}
           display={config.damping.toFixed(3)}
-          accent="#f5a524"
-          hint="retained velocity / frame"
+          accent={SIGNAL}
+          hint="velocity kept per frame"
           minLabel="dead"
           maxLabel="ringy"
           onChange={(v) => onConfigChange({ damping: v })}
@@ -161,22 +163,20 @@ export default function SynthPanel({ config, roster, onConfigChange, onMassChang
           max={1}
           step={0.01}
           display={config.repel.toFixed(2)}
-          accent="#ff7a66"
-          hint="bounce + soft field"
-          minLabel="magnet"
+          accent={SIGNAL}
+          hint="bounce and soft field"
+          minLabel="magnetic"
           maxLabel="bouncy"
           onChange={(v) => onConfigChange({ repel: v })}
         />
       </div>
 
-      <div className="mt-5 border-t border-dashed border-white/[0.08] pt-4">
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <span className="eyebrow">Per-card mass</span>
-          <span className="font-mono text-[9px] uppercase tracking-wider text-zinc-600">
-            heavier = more inertia, slower kick
-          </span>
+      <div className="mt-5 border-t border-line pt-4">
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h3 className="text-[13px] font-medium text-ink">Card mass</h3>
+          <span className="text-[11px] text-faint">Heavier cards carry more inertia and take a slower kick.</span>
         </div>
-        <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
+        <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
           {roster.map((card) => {
             const mass = config.masses[card.id] ?? 1;
             return (
@@ -187,13 +187,17 @@ export default function SynthPanel({ config, roster, onConfigChange, onMassChang
                 min={0.3}
                 max={3}
                 step={0.05}
-                display={`${mass.toFixed(2)} m`}
+                display={mass.toFixed(2)}
                 accent={card.color}
                 onChange={(v) => onMassChange(card.id, v)}
                 labelNode={
-                  <span className="eyebrow flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-sm" style={{ backgroundColor: card.color }} />
-                    Card {card.label} · mass
+                  <span className="flex items-center gap-2 text-[13px] text-muted">
+                    <span
+                      className="h-2.5 w-2.5 rounded-[3px]"
+                      style={{ backgroundColor: card.color }}
+                      aria-hidden="true"
+                    />
+                    Card {card.label} mass
                   </span>
                 }
               />

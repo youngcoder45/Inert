@@ -268,7 +268,7 @@ export function emitCss(
 ): string {
   const lines: string[] = [];
   lines.push(
-    `/* CSS Physics Playground — ${presetName} · ${keyframes} keyframes/card · ${Math.round(duration)}ms */`,
+    `/* CSS Physics Playground, ${presetName}. ${keyframes} keyframes per card, ${Math.round(duration)} ms */`,
   );
   for (const track of tracks) {
     const name = `cp-${track.id}`;
@@ -307,7 +307,7 @@ export function emitWaapi(
 ): string {
   const lines: string[] = [];
   lines.push(
-    `// CSS Physics Playground — ${presetName} · ${keyframes} keyframes/card · ${Math.round(duration)}ms`,
+    `// CSS Physics Playground, ${presetName}. ${keyframes} keyframes per card, ${Math.round(duration)} ms`,
   );
   lines.push('const tracks = {');
   tracks.forEach((track, ti) => {

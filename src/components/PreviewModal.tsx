@@ -11,6 +11,13 @@ interface PreviewModalProps {
 }
 
 const cloneBodies = (bodies: Body[]): Body[] => bodies.map((b) => ({ ...b }));
+const fmtInt = (n: number) => Math.round(n).toLocaleString('en-US');
+
+const IconClose = () => (
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+    <path d="M6 6l12 12M18 6 6 18" />
+  </svg>
+);
 
 /* ------------------------------------------------------------------ */
 /* Left pane: reference Verlet replay (rAF)                            */
@@ -59,20 +66,20 @@ function LiveReplayPane({ recording }: { recording: RecordingData }) {
   const bodies = bodiesRef.current;
 
   return (
-    <div className="panel flex flex-col overflow-hidden">
-      <div className="flex items-center justify-between gap-2 border-b border-white/[0.06] px-4 py-3">
-        <div className="flex items-center gap-2">
-          <span className={`h-1.5 w-1.5 rounded-full ${done ? 'bg-zinc-500' : 'animate-pulse bg-rose-400'}`} />
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-300">
-            Live Verlet
-          </span>
-        </div>
-        <span className="chip">rAF · {done ? 'settled' : 'simulating'}</span>
+    <div className="flex flex-col">
+      <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-3">
+        <h3 className="text-[13px] font-medium text-ink">Live replay</h3>
+        <span className="text-[11px] text-faint">{done ? 'Settled' : 'Simulating with rAF'}</span>
       </div>
-      <div className="relative overflow-hidden bg-ink-950">
-        <div className="dot-grid absolute inset-0" />
-        <div className="scanline pointer-events-none absolute inset-0 opacity-50" />
-        <svg viewBox={`0 0 ${STAGE_W} ${STAGE_H}`} className="relative block w-full" style={{ aspectRatio: `${STAGE_W} / ${STAGE_H}` }}>
+      <div className="relative overflow-hidden bg-stage">
+        <div className="dot-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+        <svg
+          viewBox={`0 0 ${STAGE_W} ${STAGE_H}`}
+          className="relative block w-full"
+          style={{ aspectRatio: `${STAGE_W} / ${STAGE_H}` }}
+          role="img"
+          aria-label="Live Verlet replay of the recorded take"
+        >
           <TetherLayer
             items={bodies.map((b) => ({
               id: b.id,
@@ -94,19 +101,20 @@ function LiveReplayPane({ recording }: { recording: RecordingData }) {
           />
           {bodies.map((b) => (
             <g key={b.id} transform={`translate(${b.x} ${b.y})`}>
-              <g transform={`rotate(${b.angle.toFixed(2)})`} style={{ filter: 'drop-shadow(0 12px 16px rgba(0,0,0,0.5))' }}>
+              <g
+                transform={`rotate(${b.angle.toFixed(2)})`}
+                style={{ filter: 'drop-shadow(0 10px 14px var(--color-shadow))' }}
+              >
                 <CardVisual card={b} />
               </g>
             </g>
           ))}
         </svg>
       </div>
-      <div className="flex items-center justify-between gap-2 border-t border-white/[0.06] px-4 py-3">
-        <p className="text-[11px] leading-snug text-zinc-500">
-          Reference integrator @ 60 fps — this runtime does <span className="text-zinc-300">not</span> ship.
-        </p>
-        <button type="button" className="btn shrink-0" onClick={() => setRun((r) => r + 1)}>
-          ↻ Replay live
+      <div className="flex items-center justify-between gap-3 border-t border-line px-4 py-3">
+        <p className="text-xs leading-snug text-muted">Reference integrator at 60 fps. This runtime does not ship.</p>
+        <button type="button" className="btn btn-sm shrink-0" onClick={() => setRun((r) => r + 1)}>
+          Replay live
         </button>
       </div>
     </div>
@@ -142,24 +150,19 @@ function BakedPane({ result }: { result: BakeResult }) {
   }, [replay, result]);
 
   return (
-    <div className="panel flex flex-col overflow-hidden ring-1 ring-acid/25">
-      <div className="flex items-center justify-between gap-2 border-b border-white/[0.06] px-4 py-3">
-        <div className="flex items-center gap-2">
-          <span className="h-1.5 w-1.5 rounded-full bg-acid shadow-[0_0_8px_2px_rgba(198,242,78,0.6)]" />
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-acid">
-            Baked CSS
-          </span>
-        </div>
-        <span className="chip border-acid/25 text-acid">0 JS · @keyframes</span>
+    <div className="flex flex-col border-t border-line lg:border-l lg:border-t-0">
+      <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-3">
+        <h3 className="text-[13px] font-medium text-ink">Baked CSS</h3>
+        <span className="text-[11px] text-faint">0 JS, CSS keyframes only</span>
       </div>
-      <div className="relative overflow-hidden bg-ink-950">
-        <div className="dot-grid absolute inset-0" />
-        <div className="scanline pointer-events-none absolute inset-0 opacity-50" />
+      <div className="relative overflow-hidden bg-stage">
+        <div className="dot-grid pointer-events-none absolute inset-0" aria-hidden="true" />
         <div ref={stageRef} className="cp-stage relative">
           <svg
             viewBox={`0 0 ${STAGE_W} ${STAGE_H}`}
             className="relative block w-full"
             style={{ aspectRatio: `${STAGE_W} / ${STAGE_H}` }}
+            role="img"
             aria-label="Baked CSS animation preview"
           >
             {result.tracks.map((t) => {
@@ -173,14 +176,14 @@ function BakedPane({ result }: { result: BakeResult }) {
                       x2={t.ax + t.restX}
                       y2={t.ay + t.restY}
                       stroke={t.color}
-                      strokeOpacity={0.2}
+                      strokeOpacity={0.22}
                       strokeWidth={1}
                       strokeDasharray="2 5"
                       vectorEffect="non-scaling-stroke"
                     />
                   )}
-                  <circle cx={t.ax} cy={t.ay} r={4} fill="#0c0e13" stroke={t.color} strokeOpacity={0.5} strokeWidth={1.1} />
-                  <circle cx={t.ax} cy={t.ay} r={1.3} fill={t.color} fillOpacity={0.7} />
+                  <circle cx={t.ax} cy={t.ay} r={4.5} fill="var(--color-stage)" stroke={t.color} strokeOpacity={0.55} strokeWidth={1.2} />
+                  <circle cx={t.ax} cy={t.ay} r={1.5} fill={t.color} fillOpacity={0.7} />
                 </g>
               );
             })}
@@ -191,7 +194,7 @@ function BakedPane({ result }: { result: BakeResult }) {
                   style={{
                     transformBox: 'fill-box',
                     transformOrigin: 'center',
-                    filter: 'drop-shadow(0 12px 16px rgba(0,0,0,0.5))',
+                    filter: 'drop-shadow(0 10px 14px var(--color-shadow))',
                   }}
                 >
                   <CardVisual
@@ -204,17 +207,17 @@ function BakedPane({ result }: { result: BakeResult }) {
         </div>
       </div>
       {osReduced && result.options.reducedMotion && (
-        <div className="border-t border-amber/20 bg-amber/[0.07] px-4 py-2 text-[11px] leading-snug text-amber">
-          Your OS requests reduced motion, so the baked clamp keeps every card parked at rest. That is the guard
+        <div className="border-t border-line bg-signal-soft px-4 py-2.5 text-xs leading-relaxed text-signal">
+          Your system requests reduced motion, so the baked clamp keeps every card parked at rest. That is the guard
           working as designed.
         </div>
       )}
-      <div className="flex items-center justify-between gap-2 border-t border-white/[0.06] px-4 py-3">
-        <p className="text-[11px] leading-snug text-zinc-500">
-          Pure CSS animation · <span className="text-acid">no requestAnimationFrame</span> · {formatBytes(result.bytes)}
+      <div className="flex items-center justify-between gap-3 border-t border-line px-4 py-3">
+        <p className="text-xs leading-snug text-muted">
+          Pure CSS animation with no requestAnimationFrame ({formatBytes(result.bytes)}).
         </p>
-        <button type="button" className="btn btn-acid shrink-0" onClick={replay}>
-          ↻ Replay CSS
+        <button type="button" className="btn btn-primary btn-sm shrink-0" onClick={replay}>
+          Replay CSS
         </button>
       </div>
     </div>
@@ -241,7 +244,7 @@ export default function PreviewModal({ result, recording, onClose }: PreviewModa
 
   return (
     <div
-      className="fixed inset-0 z-50 overflow-y-auto bg-ink-950/88 p-3 backdrop-blur-md sm:p-6"
+      className="fixed inset-0 z-50 overflow-y-auto bg-scrim p-3 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label="Preview baked CSS"
@@ -250,41 +253,42 @@ export default function PreviewModal({ result, recording, onClose }: PreviewModa
       }}
     >
       <style>{result.css}</style>
-      <div className="mx-auto my-2 w-full max-w-6xl overflow-hidden rounded-2xl border border-white/10 bg-ink-900/95 shadow-[0_40px_120px_-20px_rgba(0,0,0,0.95)] sm:my-6">
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/[0.07] p-4 sm:p-5">
-          <div>
-            <div className="eyebrow flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-acid" />
-              Zero-JS verification
-            </div>
-            <h2 className="mt-1.5 text-xl font-semibold tracking-tight text-white sm:text-2xl">
-              Does the baked motion feel right?
-            </h2>
-            <p className="mt-1 max-w-xl text-xs leading-relaxed text-zinc-500 sm:text-sm">
-              The right stage runs the compiled <span className="text-acid">@keyframes</span> exactly as shipped —
-              no physics ticker, no requestAnimationFrame. Compare it against the live Verlet take on the left.
+      <div className="mx-auto my-2 w-full max-w-6xl overflow-hidden rounded-[var(--radius-panel)] border border-line bg-surface shadow-[var(--shadow-stage)] sm:my-6">
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line p-4 sm:p-5">
+          <div className="min-w-0">
+            <h2 className="font-display text-lg font-semibold text-ink sm:text-xl">Preview baked CSS</h2>
+            <p className="mt-1 max-w-[62ch] text-[13px] leading-relaxed text-muted">
+              The right stage runs the compiled <code className="font-mono text-xs text-ink">@keyframes</code> with no
+              physics ticker and no requestAnimationFrame. Compare it with the live Verlet replay on the left.
             </p>
           </div>
-          <div className="flex items-center gap-2">
-            <div className="hidden flex-wrap items-center gap-1.5 sm:flex">
-              <span className="chip">{result.keyframes} kf / card</span>
-              <span className="chip">{Math.round(result.duration)} ms</span>
-              <span className="chip border-acid/25 text-acid">{formatBytes(result.cssBytes)} CSS</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="hidden items-center gap-4 text-[11px] text-faint sm:flex">
+              <span>
+                <span className="font-mono tabular-nums text-muted">{result.keyframes}</span> keyframes per card
+              </span>
+              <span>
+                <span className="font-mono tabular-nums text-muted">{fmtInt(result.duration)}</span> ms
+              </span>
+              <span>
+                <span className="font-mono tabular-nums text-muted">{formatBytes(result.cssBytes)}</span> CSS
+              </span>
             </div>
-            <button type="button" className="btn" onClick={onClose} aria-label="Close preview">
-              ✕ Close
+            <button type="button" className="btn btn-sm" onClick={onClose} aria-label="Close preview">
+              <IconClose />
+              Close
             </button>
           </div>
         </div>
 
-        <div className="grid gap-4 p-4 sm:p-5 lg:grid-cols-2">
+        <div className="grid lg:grid-cols-2">
           <LiveReplayPane recording={recording} />
           <BakedPane result={result} />
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] bg-ink-950/50 px-4 py-3 font-mono text-[10px] uppercase tracking-wider text-zinc-600 sm:px-5">
-          <span>stage coordinates 760 × 560 · transforms use translate3d offsets from rest</span>
-          <span className="text-zinc-500">esc to close</span>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-line px-4 py-3 text-[11px] text-faint sm:px-5">
+          <span>Stage coordinates are 760 by 560. Transforms are translate3d offsets from the resting pose.</span>
+          <span>Esc closes</span>
         </div>
       </div>
     </div>

@@ -14,7 +14,7 @@ export function buildStandaloneHtml(result: BakeResult): string {
         `    <div class="cp-slot" style="left:${cx}px;top:${cy}px;width:${t.w}px;height:${t.h}px">`,
         `      <div class="cp-card cp-card-${t.id}" style="--card:${t.color}">`,
         `        <span class="cp-label">${t.label}</span>`,
-        `        <span class="cp-meta">CARD ${t.label}</span>`,
+        `        <span class="cp-meta">Mass ${t.mass.toFixed(2)}</span>`,
         `      </div>`,
         `    </div>`,
       ].join('\n');
@@ -26,9 +26,30 @@ export function buildStandaloneHtml(result: BakeResult): string {
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>CSS Physics Playground — baked zero-JS export</title>
+<title>CSS Physics Playground: baked zero-JS export</title>
 <style>
-  :root { color-scheme: dark; }
+  :root {
+    color-scheme: dark;
+    --color-ground: oklch(16.5% 0.006 75);
+    --color-stage: oklch(12.5% 0.005 75);
+    --color-surface: oklch(19.5% 0.007 75);
+    --color-raised: oklch(23.5% 0.008 75);
+    --color-line: oklch(30% 0.008 75);
+    --color-ink: oklch(94% 0.012 85);
+    --color-muted: oklch(74% 0.012 85);
+    --color-faint: oklch(62% 0.012 85);
+    --color-dot: oklch(34% 0.008 75);
+    --color-signal: oklch(80% 0.14 72);
+    --color-shadow: oklch(6% 0.004 75 / 0.55);
+    --card-a: oklch(82% 0.13 126);
+    --card-b: oklch(78% 0.09 222);
+    --card-c: oklch(82% 0.13 75);
+    --card-d: oklch(73% 0.13 38);
+    --card-e: oklch(75% 0.1 292);
+    --card-f: oklch(79% 0.1 152);
+    --card-g: oklch(75% 0.11 352);
+    --card-h: oklch(84% 0.11 98);
+  }
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -38,27 +59,25 @@ export function buildStandaloneHtml(result: BakeResult): string {
     align-items: center;
     justify-content: center;
     gap: 14px;
-    background: radial-gradient(900px 500px at 50% 0%, #12151d, #08090c 70%);
-    color: #a1a1aa;
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: var(--color-ground);
+    color: var(--color-muted);
+    font-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
     padding: 24px 12px;
   }
-  .cp-caption { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #71717a; text-align: center; }
-  .cp-caption strong { color: #c6f24e; font-weight: 600; }
+  .cp-caption { font-size: 12px; color: var(--color-faint); text-align: center; }
+  .cp-caption strong { color: var(--color-signal); font-weight: 600; }
   .cp-stage {
     position: relative;
     width: 760px;
     height: 560px;
     max-width: 100%;
     flex: none;
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, .08);
-    background-color: #0b0d12;
-    background-image:
-      radial-gradient(circle, rgba(255, 255, 255, .13) 1px, transparent 1.3px),
-      radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, .05), transparent 68%);
-    background-size: 22px 22px, 100% 100%;
-    box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .95), inset 0 0 90px 24px rgba(8, 9, 12, .85);
+    border-radius: 12px;
+    border: 1px solid var(--color-line);
+    background-color: var(--color-stage);
+    background-image: radial-gradient(circle, var(--color-dot) 1px, transparent 1.4px);
+    background-size: 22px 22px;
+    box-shadow: 0 18px 40px -24px var(--color-shadow);
     overflow: hidden;
   }
   .cp-slot { position: absolute; transform: translate(-50%, -50%); }
@@ -72,24 +91,34 @@ export function buildStandaloneHtml(result: BakeResult): string {
     border-radius: 18px;
     border: 1.5px solid var(--card);
     background:
-      linear-gradient(155deg, color-mix(in srgb, var(--card) 16%, #11141b), #0f1218 62%);
-    box-shadow: 0 16px 30px -14px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .1);
+      linear-gradient(155deg, color-mix(in srgb, var(--card) 14%, var(--color-raised)), var(--color-surface) 62%);
+    box-shadow: 0 16px 30px -18px var(--color-shadow);
     overflow: hidden;
   }
-  .cp-label { font-size: 24px; font-weight: 700; line-height: 1; color: #f4f4f5; }
-  .cp-meta { font-size: 9px; letter-spacing: .16em; color: var(--card); opacity: .9; }
+  .cp-label {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--color-ink);
+  }
+  .cp-meta {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10px;
+    color: var(--card);
+  }
 
-/* ---- Baked CSS below this line. Nothing else runs. ---- */
+/* Baked CSS below this line. Nothing else runs. */
 ${result.css}</style>
 </head>
 <body>
   <div class="cp-caption">
-    Baked with CSS Physics Playground · <strong>0 B JavaScript</strong> · ${Math.round(result.duration)} ms · ${result.keyframes} keyframes/card · ${formatBytes(result.cssBytes)} CSS
+    Baked with CSS Physics Playground. <strong>0 B JavaScript</strong>, ${Math.round(result.duration)} ms, ${result.keyframes} keyframes per card, ${formatBytes(result.cssBytes)} CSS.
   </div>
   <div class="cp-stage is-playing">
 ${slots}
   </div>
-  <div class="cp-caption">Reload the page to replay · disable JavaScript to verify</div>
+  <div class="cp-caption">Reload the page to replay. Disable JavaScript to verify.</div>
 </body>
 </html>
 `;

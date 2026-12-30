@@ -399,36 +399,31 @@ export default function App() {
   return (
     <div className="relative min-h-screen">
       {/* top bar */}
-      <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-ink-950/80 backdrop-blur-xl">
+      <header className="sticky top-0 z-30 border-b border-line bg-ground">
         <div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="relative grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl border border-acid/35 bg-acid/10">
-              <div className="dot-grid absolute inset-0 opacity-70" />
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c6f24e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <div className="relative grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl border border-line bg-surface">
+              <div className="dot-grid absolute inset-0 opacity-70" aria-hidden="true" />
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-signal)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M4 7h16M4 17h16" strokeOpacity="0.35" />
-                <circle cx="9" cy="7" r="2.4" fill="#c6f24e" stroke="none" />
-                <circle cx="15" cy="17" r="2.4" fill="#5ad1e6" stroke="none" />
+                <circle cx="9" cy="7" r="2.4" fill="var(--color-signal)" stroke="none" />
+                <circle cx="15" cy="17" r="2.4" fill="var(--color-velocity)" stroke="none" />
                 <path d="M11 7h4M9 17h4" strokeOpacity="0.7" />
               </svg>
             </div>
             <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <h1 className="truncate font-mono text-sm font-bold tracking-[0.18em] text-white">
-                  CSS PHYSICS PLAYGROUND
-                </h1>
-                <span className="hidden rounded border border-white/10 bg-white/[0.03] px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-zinc-500 sm:inline">
-                  studio 01
-                </span>
-              </div>
-              <p className="mt-0.5 truncate text-[11px] text-zinc-500">
-                Author squashy. Ship declarative. <span className="text-zinc-600">The physics runtime never ships.</span>
+              <h1 className="truncate font-display text-[17px] font-semibold leading-tight text-ink">
+                CSS Physics Playground
+              </h1>
+              <p className="mt-0.5 truncate text-xs text-muted">
+                Author squashy. Ship declarative. The physics runtime never ships.
               </p>
             </div>
           </div>
           <div className="flex items-center gap-2">
             <button
               type="button"
-              className="btn"
+              className="inline-flex h-9 shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-control)] border border-transparent px-2.5 text-[13px] font-medium leading-none text-muted transition-colors duration-150 hover:bg-raised hover:text-ink active:bg-ground"
               onClick={() => triggerImpulse(0.85)}
               title="Kick the stage and compile a fresh take"
             >
@@ -437,7 +432,7 @@ export default function App() {
             </button>
             <button
               type="button"
-              className="btn btn-acid"
+              className="btn btn-primary"
               onClick={openPreview}
               disabled={!result}
               title="Play the compiled CSS with no physics loop"
@@ -452,8 +447,8 @@ export default function App() {
       <main className="mx-auto flex w-full max-w-[1500px] flex-col gap-4 px-4 pb-8 pt-4 sm:px-6">
         {/* preset rail */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Presets">
-            <span className="eyebrow mr-1.5">Presets</span>
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Presets">
+            <span className="mr-1 text-xs font-medium text-faint">Presets</span>
             {PRESETS.map((preset) => {
               const active = preset.id === presetId;
               return (
@@ -463,27 +458,29 @@ export default function App() {
                   onClick={() => loadPreset(preset.id)}
                   title={preset.tagline}
                   aria-pressed={active}
-                  className={`group inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 font-mono text-[11px] font-medium tracking-wide transition-all ${
+                  className={`inline-flex h-8 items-center gap-2 whitespace-nowrap rounded-[var(--radius-control)] border px-3 text-[13px] font-medium transition-colors duration-150 active:bg-ground ${
                     active
-                      ? 'border-acid/60 bg-acid/10 text-acid shadow-[0_0_20px_-8px_rgba(198,242,78,0.6)]'
-                      : 'border-white/[0.07] bg-white/[0.02] text-zinc-400 hover:border-white/20 hover:text-white'
+                      ? 'border-signal bg-signal-soft text-signal'
+                      : 'border-line bg-surface text-muted hover:border-line-strong hover:text-ink'
                   }`}
                 >
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full ${active ? 'bg-acid' : 'bg-zinc-600 group-hover:bg-zinc-400'}`}
-                  />
                   {preset.name}
-                  <span className={active ? 'text-acid/50' : 'text-zinc-600'}>{preset.bodies.length}</span>
+                  <span className={`font-mono text-[11px] tabular-nums ${active ? 'text-signal' : 'text-faint'}`}>
+                    {preset.bodies.length}
+                  </span>
                 </button>
               );
             })}
           </div>
-          <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-zinc-600">
-            <span className="chip">
-              <span className={`h-1.5 w-1.5 rounded-full ${isRecording ? 'animate-pulse bg-rose-400' : 'bg-acid'}`} />
+          <div className="flex items-center gap-3 text-xs text-muted">
+            <span
+              className={`inline-flex h-8 items-center rounded-[var(--radius-control)] border px-3 font-medium ${
+                isRecording ? 'border-rec bg-rec-soft text-rec' : 'border-line bg-surface text-muted'
+              }`}
+            >
               {isRecording ? 'Recording take' : 'Auto-bake armed'}
             </span>
-            <span className="hidden lg:inline">record on release · stop at settle</span>
+            <span className="hidden lg:inline text-faint">Records on release and stops at settle.</span>
           </div>
         </div>
 
@@ -494,17 +491,22 @@ export default function App() {
             <section className="panel p-3 sm:p-4" aria-label="Interactive stage">
               <div className="mb-3 flex flex-wrap items-end justify-between gap-2 px-1">
                 <div>
-                  <div className="eyebrow flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-amber" />
-                    Stage · {activePreset.name}
-                  </div>
-                  <p className="mt-1 text-xs text-zinc-500">{activePreset.tagline}</p>
+                  <h2 className="text-[15px] font-semibold text-ink">Stage: {activePreset.name}</h2>
+                  <p className="mt-0.5 text-xs text-muted">{activePreset.tagline}</p>
                 </div>
-                <div className="hidden items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-zinc-500 sm:flex">
-                  <span className="rounded border border-white/[0.07] bg-white/[0.02] px-2 py-1">k {Math.round(config.stiffness)}</span>
-                  <span className="rounded border border-white/[0.07] bg-white/[0.02] px-2 py-1">g {Math.round(config.gravity)}</span>
-                  <span className="rounded border border-white/[0.07] bg-white/[0.02] px-2 py-1">d {config.damping.toFixed(3)}</span>
-                  <span className="rounded border border-white/[0.07] bg-white/[0.02] px-2 py-1">e {config.repel.toFixed(2)}</span>
+                <div className="hidden items-center gap-1.5 text-[11px] text-faint sm:flex">
+                  <span className="rounded-md border border-line bg-ground px-2 py-1">
+                    Stiffness <span className="font-mono tabular-nums text-muted">{Math.round(config.stiffness)}</span>
+                  </span>
+                  <span className="rounded-md border border-line bg-ground px-2 py-1">
+                    Gravity <span className="font-mono tabular-nums text-muted">{Math.round(config.gravity)}</span>
+                  </span>
+                  <span className="rounded-md border border-line bg-ground px-2 py-1">
+                    Damping <span className="font-mono tabular-nums text-muted">{config.damping.toFixed(3)}</span>
+                  </span>
+                  <span className="rounded-md border border-line bg-ground px-2 py-1">
+                    Repel <span className="font-mono tabular-nums text-muted">{config.repel.toFixed(2)}</span>
+                  </span>
                 </div>
               </div>
 
@@ -520,7 +522,11 @@ export default function App() {
                 <button type="button" className="btn" onClick={addCard} disabled={bodies.length >= MAX_CARDS}>
                   <IconPlus />
                   Add card
-                  <span className="text-zinc-500">{bodies.length}/{MAX_CARDS}</span>
+                  <span className="text-faint">
+                    <span className="font-mono tabular-nums">{bodies.length}</span>
+                    <span> of </span>
+                    <span className="font-mono tabular-nums">{MAX_CARDS}</span>
+                  </span>
                 </button>
                 <button type="button" className="btn" onClick={() => triggerImpulse(1)}>
                   <IconBolt />
@@ -530,11 +536,15 @@ export default function App() {
                   <IconReset />
                   Reset
                 </button>
-                <div className="ml-auto hidden items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-zinc-600 md:flex">
-                  <span className="inline-block h-2 w-4 rounded-sm bg-acid/70" />
-                  tether / anchor
-                  <span className="ml-2 inline-block h-2 w-4 rounded-sm bg-cyan/70" />
-                  velocity
+                <div className="ml-auto hidden items-center gap-3 text-xs text-faint md:flex">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="inline-block h-1 w-4 rounded-sm bg-signal" aria-hidden="true" />
+                    Anchor tether
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="inline-block h-1 w-4 rounded-sm bg-velocity" aria-hidden="true" />
+                    Velocity
+                  </span>
                 </div>
               </div>
             </section>
@@ -554,9 +564,9 @@ export default function App() {
           </div>
         </div>
 
-        <footer className="flex flex-wrap items-center justify-between gap-2 px-1 pb-2 font-mono text-[10px] uppercase tracking-wider text-zinc-600">
-          <span>Verlet integrator · fixed 60 Hz · circle + AABB collisions</span>
-          <span>exports are translate3d + cubic-bezier · zero runtime</span>
+        <footer className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-1 pb-2 text-xs text-faint">
+          <span>Verlet integrator at a fixed 60 Hz, with circle and AABB collisions.</span>
+          <span>Exports use translate3d and cubic-bezier, with zero runtime.</span>
         </footer>
       </main>
 
