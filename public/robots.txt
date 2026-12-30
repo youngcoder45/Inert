@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://youngcoder45.github.io/css_physics/sitemap.xml
+Sitemap: https://youngcoder45.github.io/inert/sitemap.xml

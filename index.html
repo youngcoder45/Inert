@@ -5,28 +5,116 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="A Verlet physics sandbox that records card motion and bakes it into CSS keyframes or WAAPI, with no runtime shipped."
+      content="Inert (formerly CSS Physics Playground) turns Verlet card motion into pure CSS keyframes, WAAPI, or zero-JS HTML. No physics runtime ships."
     />
+    <meta
+      name="keywords"
+      content="Inert, CSS Physics Playground, CSS keyframes generator, WAAPI animation, Verlet physics, physics animation, zero JavaScript animation, motion design tool, cubic-bezier, browser animation studio"
+    />
+    <meta name="author" content="youngcoder45" />
+    <meta name="application-name" content="Inert" />
+    <meta name="apple-mobile-web-app-title" content="Inert" />
+    <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#1b1916" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="canonical" href="https://youngcoder45.github.io/css_physics/" />
+    <link rel="canonical" href="https://youngcoder45.github.io/inert/" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="CSS Physics Playground" />
-    <meta property="og:title" content="CSS Physics Playground: squash it, bake it, ship it" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Inert" />
+    <meta property="og:title" content="Inert: Squash it. Bake it. Ship it." />
     <meta
       property="og:description"
-      content="Drag cards on a Verlet stage, record a take, and export pure CSS keyframes or WAAPI. Zero physics runtime ships."
+      content="Drag cards on a Verlet stage, record a take, and bake pure CSS keyframes or WAAPI. Zero physics runtime ships."
     />
-    <meta property="og:url" content="https://youngcoder45.github.io/css_physics/" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="CSS Physics Playground" />
+    <meta property="og:url" content="https://youngcoder45.github.io/inert/" />
+    <meta property="og:image" content="https://youngcoder45.github.io/inert/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Inert, the CSS Physics Playground: Squash it. Bake it. Ship it." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Inert: Squash it. Bake it. Ship it." />
     <meta
       name="twitter:description"
-      content="Drag cards on a Verlet stage, record a take, and export pure CSS keyframes or WAAPI. Zero physics runtime ships."
+      content="Drag cards on a Verlet stage, record a take, and bake pure CSS keyframes or WAAPI. Zero physics runtime ships."
     />
-    <title>CSS Physics Playground: squash it, bake it, ship it</title>
+    <meta name="twitter:image" content="https://youngcoder45.github.io/inert/og-image.png" />
+    <meta name="twitter:image:alt" content="Inert, the CSS Physics Playground: Squash it. Bake it. Ship it." />
+    <title>Inert: Squash it. Bake it. Ship it. | CSS motion baker</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://youngcoder45.github.io/inert/#website",
+            "url": "https://youngcoder45.github.io/inert/",
+            "name": "Inert",
+            "alternateName": "CSS Physics Playground",
+            "description": "Inert (formerly CSS Physics Playground) turns Verlet card motion into pure CSS keyframes, WAAPI, or zero-JS HTML. No physics runtime ships."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://youngcoder45.github.io/inert/#app",
+            "name": "Inert",
+            "alternateName": "CSS Physics Playground",
+            "url": "https://youngcoder45.github.io/inert/",
+            "sameAs": "https://github.com/youngcoder45/inert",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Any modern browser",
+            "browserRequirements": "JavaScript is required for the authoring studio; exported animations run with zero JavaScript.",
+            "description": "A browser-based Verlet physics studio that records card motion and bakes it into CSS keyframes, WAAPI, or a standalone zero-JS HTML page.",
+            "isAccessibleForFree": true,
+            "featureList": [
+              "Verlet physics stage with springs, gravity, damping, and collisions",
+              "Fidelity Dial from 4 to 60 keyframes per card with RDP and collinear merging",
+              "CSS keyframes and Web Animations API output",
+              "Standalone zero-JavaScript HTML export",
+              "Exact byte size badge and reduced-motion guard"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://youngcoder45.github.io/inert/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does Inert ship a physics runtime?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The studio simulates motion while you author, then compiles the take into CSS keyframes, WAAPI, or a standalone HTML file that runs with zero JavaScript."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does the Fidelity Dial change?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It sets the keyframe budget per card, from 4 to 60. Low values merge more aggressively with Ramer-Douglas-Peucker simplification and collinear merging; high values keep more samples for fast or detailed motion."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use the baked output with React?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. CSS keyframes work in any stylesheet, the WAAPI tab emits element.animate() calls you can drop into a React effect, and the standalone HTML export is a complete zero-JS page."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is the motion safe for reduced-motion users?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The baker can write a prefers-reduced-motion guard into the CSS, and the homepage and studio respect the same preference by skipping the boot animation and drawing the background field as a still frame."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -36,6 +124,19 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <div class="mx-auto max-w-[42rem] px-6 py-24">
+        <h1 class="font-display text-3xl font-semibold leading-tight text-ink">Inert</h1>
+        <p class="mt-4 text-base leading-relaxed text-muted">
+          Inert is the CSS Physics Playground: a Verlet physics studio that bakes card motion into pure CSS keyframes,
+          WAAPI, or zero-JS HTML. The interactive studio needs JavaScript, but exported animations run without it.
+        </p>
+        <p class="mt-4 text-base leading-relaxed text-muted">
+          Source and docs live at
+          <a href="https://github.com/youngcoder45/inert" class="text-signal underline">github.com/youngcoder45/inert</a>.
+        </p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

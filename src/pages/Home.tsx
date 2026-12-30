@@ -6,6 +6,7 @@ import { SITE, PAGE_ENDPOINTS, PRESET_ENDPOINTS, OUTPUT_ENDPOINTS, type Endpoint
 import BackgroundField from '../components/BackgroundField';
 import BrandMark from '../components/BrandMark';
 import LoadingScreen from '../components/LoadingScreen';
+import { applySeo } from '../utils/seo';
 
 const IconPlay = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -25,8 +26,39 @@ const STAR_BUTTON =
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const FAQ_ITEMS = [
+  {
+    question: 'Does Inert ship a physics runtime?',
+    answer:
+      'No. The studio simulates motion while you author, then compiles the take into CSS keyframes, WAAPI, or a standalone HTML file that runs with zero JavaScript.',
+  },
+  {
+    question: 'What does the Fidelity Dial change?',
+    answer:
+      'It sets the keyframe budget per card, from 4 to 60. Low values merge more aggressively with Ramer-Douglas-Peucker simplification and collinear merging; high values keep more samples for fast or detailed motion.',
+  },
+  {
+    question: 'Can I use the baked output with React?',
+    answer:
+      'Yes. CSS keyframes work in any stylesheet, the WAAPI tab emits element.animate() calls you can drop into a React effect, and the standalone HTML export is a complete zero-JS page.',
+  },
+  {
+    question: 'Is the motion safe for reduced-motion users?',
+    answer:
+      'The baker can write a prefers-reduced-motion guard into the CSS, and the homepage and studio respect the same preference by skipping the boot animation and drawing the background field as a still frame.',
+  },
+];
+
 /** The boot sequence plays on first arrival per page load, not on every client-side return. */
 let introPlayed = false;
+
+/** Warm the lazily loaded studio chunk as soon as someone shows intent to enter. */
+let playgroundWarmed = false;
+function warmPlayground() {
+  if (playgroundWarmed) return;
+  playgroundWarmed = true;
+  void import('./Playground');
+}
 
 const STEPS = [
   {
@@ -162,7 +194,7 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
-    document.title = SITE.homeTitle;
+    applySeo({ title: SITE.homeTitle, description: SITE.description, path: '/' });
   }, []);
 
   useEffect(() => {
@@ -186,11 +218,11 @@ export default function HomePage() {
             <Link
               to="/"
               className="flex min-w-0 items-center gap-3 rounded-xl text-ink"
-              aria-label="CSS Physics Playground home"
+              aria-label="Inert home"
             >
               <BrandMark />
-              <span className="truncate text-[15px] font-semibold sm:hidden">CSS Physics</span>
-              <span className="hidden text-[15px] font-semibold sm:inline">CSS Physics Playground</span>
+              <span className="text-[15px] font-semibold">Inert</span>
+              <span className="hidden border-l border-line pl-3 text-xs text-faint md:inline">CSS Physics Playground</span>
             </Link>
             <nav aria-label="Primary" className="flex items-center gap-1 sm:gap-2">
               <a href="#about" className="nav-link">
@@ -220,13 +252,18 @@ export default function HomePage() {
                 className="rise mt-6 max-w-[34ch] text-lg leading-relaxed text-muted sm:text-xl"
                 style={{ '--rise-delay': '140ms' } as CSSProperties}
               >
-                A Verlet studio that turns bouncy motion into pure CSS.
+                Inert is a Verlet studio that turns bouncy motion into pure CSS.
               </p>
               <div
                 className="rise mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
                 style={{ '--rise-delay': '230ms' } as CSSProperties}
               >
-                <Link to="/playground" className="btn btn-primary btn-lg w-full sm:w-auto">
+                <Link
+                  to="/playground"
+                  className="btn btn-primary btn-lg w-full sm:w-auto"
+                  onPointerEnter={warmPlayground}
+                  onFocus={warmPlayground}
+                >
                   <IconPlay />
                   Try Playground
                 </Link>
@@ -273,8 +310,8 @@ export default function HomePage() {
                 From playful drag to production CSS.
               </h2>
               <p className="section-lede mt-5">
-                A small authoring studio with an 80-line Verlet core. Tune the springs, record a take, and leave with
-                declarative motion.
+                Inert, formerly CSS Physics Playground, is a small authoring studio with a compact Verlet core. Tune
+                the springs, record a take, and leave with declarative motion.
               </p>
               <ol className="mt-10 space-y-6">
                 {STEPS.map((step, index) => (
@@ -316,7 +353,7 @@ export default function HomePage() {
                   </div>
                   <span className="text-xs text-faint">{sampleFormat === 'css' ? 'bento.css' : 'bento.js'}</span>
                 </div>
-                <div className="overflow-x-auto bg-code-bg p-4 sm:p-5">
+                <div className="overflow-x-auto bg-code-bg p-4 sm:p-5" tabIndex={0} role="region" aria-label="Sample baked output">
                   <CodeSample format={sampleFormat} />
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-line px-4 py-3 text-xs text-faint sm:px-5">
@@ -339,7 +376,12 @@ export default function HomePage() {
                   Four tuned starting points. Pick one and the studio loads it ready to drag.
                 </p>
               </div>
-              <Link to="/playground" className="btn shrink-0 self-start sm:self-auto">
+              <Link
+                to="/playground"
+                className="btn shrink-0 self-start sm:self-auto"
+                onPointerEnter={warmPlayground}
+                onFocus={warmPlayground}
+              >
                 Open studio
               </Link>
             </div>
@@ -350,6 +392,8 @@ export default function HomePage() {
                   to={`/playground?preset=${preset.id}`}
                   className="preset-card"
                   aria-label={`Open ${preset.name} in the playground`}
+                  onPointerEnter={warmPlayground}
+                  onFocus={warmPlayground}
                 >
                   <PresetDiagram preset={preset} />
                   <div className="mt-4 flex items-baseline justify-between gap-2 px-1">
@@ -364,21 +408,51 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        <section className="border-b border-line bg-ground" aria-labelledby="faq-heading">
+          <div className="site-container grid gap-10 py-20 sm:py-24 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+            <div className="min-w-0">
+              <h2 id="faq-heading" className="section-heading">
+                Questions, answered.
+              </h2>
+              <p className="mt-4 max-w-[38ch] text-base leading-relaxed text-muted">
+                Short answers about what ships, how fidelity works, and where the baked motion runs.
+              </p>
+            </div>
+            <div className="min-w-0">
+              {FAQ_ITEMS.map((item, index) => (
+                <details key={item.question} className="faq-item" open={index === 0}>
+                  <summary>{item.question}</summary>
+                  <p>{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
 
       <footer className="bg-ground">
         <div className="site-container py-16 lg:py-20">
           <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.8fr)] lg:gap-16">
             <div className="min-w-0">
-              <Link to="/" className="inline-flex items-center gap-3 rounded-xl text-ink" aria-label="CSS Physics Playground home">
+              <Link to="/" className="inline-flex items-center gap-3 rounded-xl text-ink" aria-label="Inert home">
                 <BrandMark />
-                <span className="text-[15px] font-semibold">CSS Physics Playground</span>
+                <span className="flex flex-col">
+                  <span className="text-[15px] font-semibold leading-tight">Inert</span>
+                  <span className="mt-0.5 text-xs leading-tight text-faint">CSS Physics Playground</span>
+                </span>
               </Link>
-              <p className="mt-5 max-w-[34ch] text-sm leading-relaxed text-muted">
-                Squash it. Bake it. Ship it. Declarative motion with no physics runtime in production.
+              <p className="mt-5 max-w-[36ch] text-sm leading-relaxed text-muted">
+                Squash it. Bake it. Ship it. Inert turns bouncy drags into declarative motion with no physics runtime
+                in production.
               </p>
               <div className="mt-6 flex flex-wrap gap-2">
-                <Link to="/playground" className="btn btn-primary btn-sm">
+                <Link
+                  to="/playground"
+                  className="btn btn-primary btn-sm"
+                  onPointerEnter={warmPlayground}
+                  onFocus={warmPlayground}
+                >
                   Try Playground
                 </Link>
                 <a
@@ -403,7 +477,7 @@ export default function HomePage() {
             </nav>
           </div>
           <div className="mt-12 flex flex-col gap-2 border-t border-line pt-6 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
-            <span>Built with React, TypeScript, and an 80-line Verlet core.</span>
+            <span>Built with React, TypeScript, and a compact Verlet core.</span>
             <span>Motion authored here. CSS shipped everywhere.</span>
           </div>
         </div>

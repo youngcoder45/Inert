@@ -26,7 +26,7 @@ export function buildStandaloneHtml(result: BakeResult): string {
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>CSS Physics Playground: baked zero-JS export</title>
+<title>Inert (CSS Physics Playground): baked zero-JS export</title>
 <style>
   :root {
     color-scheme: dark;
@@ -113,7 +113,7 @@ ${result.css}</style>
 </head>
 <body>
   <div class="cp-caption">
-    Baked with CSS Physics Playground. <strong>0 B JavaScript</strong>, ${Math.round(result.duration)} ms, ${result.keyframes} keyframes per card, ${formatBytes(result.cssBytes)} CSS.
+    Baked with Inert, the CSS Physics Playground. <strong>0 B JavaScript</strong>, ${Math.round(result.duration)} ms, ${result.keyframes} keyframes per card, ${formatBytes(result.cssBytes)} CSS.
   </div>
   <div class="cp-stage is-playing">
 ${slots}

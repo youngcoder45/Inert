@@ -3,13 +3,19 @@ import { Link, withBase } from '../router';
 import { SITE } from '../config/site';
 import BackgroundField from '../components/BackgroundField';
 import BrandMark from '../components/BrandMark';
+import { applySeo } from '../utils/seo';
 
 const OUTLINE_BUTTON =
   'inline-flex h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-control)] border border-line-strong bg-transparent px-5 text-[15px] font-medium leading-none text-ink transition-colors duration-150 hover:border-ink hover:bg-surface active:bg-ground';
 
 export default function NotFoundPage() {
   useEffect(() => {
-    document.title = SITE.notFoundTitle;
+    applySeo({
+      title: SITE.notFoundTitle,
+      description: SITE.notFoundDescription,
+      path: '/404.html',
+      noindex: true,
+    });
   }, []);
 
   return (
@@ -20,9 +26,10 @@ export default function NotFoundPage() {
 
       <header className="relative z-10">
         <div className="site-container flex h-20 items-center justify-between gap-4">
-          <Link to="/" className="flex min-w-0 items-center gap-3 rounded-xl text-ink" aria-label="CSS Physics Playground home">
+          <Link to="/" className="flex min-w-0 items-center gap-3 rounded-xl text-ink" aria-label="Inert home">
             <BrandMark />
-            <span className="text-[15px] font-semibold">CSS Physics Playground</span>
+            <span className="text-[15px] font-semibold">Inert</span>
+            <span className="hidden border-l border-line pl-3 text-xs text-faint sm:inline">CSS Physics Playground</span>
           </Link>
           <Link to="/playground" className="btn btn-sm">
             Open playground
@@ -54,7 +61,7 @@ export default function NotFoundPage() {
 
       <footer className="relative z-10">
         <div className="site-container flex flex-wrap items-center justify-between gap-3 border-t border-line py-5 text-xs text-faint">
-          <span>CSS Physics Playground</span>
+          <span>Inert, the CSS Physics Playground</span>
           <a href={withBase('/sitemap.xml')} className="nav-link px-0">
             Sitemap
           </a>

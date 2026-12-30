@@ -1,15 +1,20 @@
 import { PRESETS } from '../engine/presets';
 
 export const SITE = {
-  name: 'CSS Physics Playground',
-  repoUrl: 'https://github.com/youngcoder45/css_physics',
-  repoLabel: 'youngcoder45/css_physics',
-  siteUrl: 'https://youngcoder45.github.io/css_physics/',
-  homeTitle: 'CSS Physics Playground: squash it, bake it, ship it',
-  playgroundTitle: 'Playground | CSS Physics Playground',
-  notFoundTitle: 'Page not found | CSS Physics Playground',
+  name: 'Inert',
+  formerName: 'CSS Physics Playground',
+  tagline: 'Squash it. Bake it. Ship it.',
+  repoUrl: 'https://github.com/youngcoder45/inert',
+  repoLabel: 'youngcoder45/inert',
+  siteUrl: 'https://youngcoder45.github.io/inert/',
+  homeTitle: 'Inert: Squash it. Bake it. Ship it. | CSS motion baker',
+  playgroundTitle: 'Playground | Inert CSS physics motion baker',
+  notFoundTitle: 'Page not found | Inert',
   description:
-    'A Verlet physics sandbox that records card motion and bakes it into CSS keyframes or WAAPI, with no runtime shipped.',
+    'Inert (formerly CSS Physics Playground) turns Verlet card motion into pure CSS keyframes, WAAPI, or zero-JS HTML. No physics runtime ships.',
+  playgroundDescription:
+    'Drag cards on a Verlet stage, tune springs and collisions, then bake the take into CSS keyframes or WAAPI with 4 to 60 keyframes per card. No physics runtime ships.',
+  notFoundDescription: 'The page you asked for does not exist. Head back to Inert or open the playground.',
 } as const;
 
 export interface EndpointItem {

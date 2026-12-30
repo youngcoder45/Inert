@@ -1,4 +1,4 @@
-# CSS Physics Playground — Product Requirements & Architecture
+# Inert (CSS Physics Playground) — Product Requirements & Architecture
 
 > **Tagline:** Authoring is weird and squashy. Shipping is boring and declarative.
 

@@ -1,7 +1,8 @@
 {
-  "name": "css-physics-playground",
+  "name": "inert",
   "private": true,
   "version": "1.0.0",
+  "description": "Inert (formerly CSS Physics Playground) turns Verlet card motion into pure CSS keyframes, WAAPI, or zero-JS HTML.",
   "type": "module",
   "scripts": {
     "dev": "vite",

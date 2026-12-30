@@ -1,7 +1,7 @@
 {
-  "name": "CSS Physics Playground",
-  "short_name": "CSS Physics",
-  "description": "A Verlet physics sandbox that records card motion and bakes it into CSS keyframes or WAAPI, with no runtime shipped.",
+  "name": "Inert: CSS Physics Playground",
+  "short_name": "Inert",
+  "description": "A Verlet physics studio that bakes bouncy card motion into pure CSS keyframes, WAAPI, or zero-JS HTML.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

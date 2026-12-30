@@ -1,29 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://youngcoder45.github.io/css_physics/</loc>
+    <loc>https://youngcoder45.github.io/inert/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://youngcoder45.github.io/css_physics/playground</loc>
+    <loc>https://youngcoder45.github.io/inert/playground</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://youngcoder45.github.io/css_physics/playground?preset=bento</loc>
-    <priority>0.5</priority>
+    <loc>https://youngcoder45.github.io/inert/playground?preset=bento</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://youngcoder45.github.io/css_physics/playground?preset=stack</loc>
-    <priority>0.5</priority>
+    <loc>https://youngcoder45.github.io/inert/playground?preset=stack</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://youngcoder45.github.io/css_physics/playground?preset=fan</loc>
-    <priority>0.5</priority>
+    <loc>https://youngcoder45.github.io/inert/playground?preset=fan</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://youngcoder45.github.io/css_physics/playground?preset=jelly</loc>
-    <priority>0.5</priority>
+    <loc>https://youngcoder45.github.io/inert/playground?preset=jelly</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>

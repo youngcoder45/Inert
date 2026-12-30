@@ -22,11 +22,11 @@ export default function LoadingScreen({ onDone }: LoadingScreenProps) {
     }
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const leaveTimer = window.setTimeout(() => setLeaving(true), 1280);
+    const leaveTimer = window.setTimeout(() => setLeaving(true), 1080);
     const doneTimer = window.setTimeout(() => {
       document.body.style.overflow = previousOverflow;
       onDone();
-    }, 1720);
+    }, 1480);
     return () => {
       window.clearTimeout(leaveTimer);
       window.clearTimeout(doneTimer);
@@ -39,7 +39,7 @@ export default function LoadingScreen({ onDone }: LoadingScreenProps) {
       className={`loading-screen${leaving ? ' is-leaving' : ''}`}
       role="status"
       aria-live="polite"
-      aria-label="Loading CSS Physics Playground"
+      aria-label="Loading Inert"
     >
       <div className="loading-stage" aria-hidden="true">
         <div className="loader-orbit" />
@@ -51,7 +51,7 @@ export default function LoadingScreen({ onDone }: LoadingScreenProps) {
         ))}
       </div>
       <div className="loading-copy">
-        <p className="loading-brand">CSS Physics Playground</p>
+        <p className="loading-brand">Inert</p>
         <p className="loading-status">{leaving ? 'Ready' : 'Warming the springs'}</p>
         <div className="loading-track" aria-hidden="true">
           <span className="loading-bar" />

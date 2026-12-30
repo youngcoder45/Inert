@@ -19,6 +19,8 @@ import PreviewModal from '../components/PreviewModal';
 import { buildStandaloneHtml } from '../utils/exportHtml';
 import { Link } from '../router';
 import { SITE } from '../config/site';
+import BrandMark from '../components/BrandMark';
+import { applySeo } from '../utils/seo';
 
 const FRAME_MS = 1000 / 60;
 const MAX_RECORD_MS = 2500;
@@ -106,7 +108,7 @@ export default function PlaygroundPage() {
   const [previewOpen, setPreviewOpen] = useState(false);
 
   useEffect(() => {
-    document.title = SITE.playgroundTitle;
+    applySeo({ title: SITE.playgroundTitle, description: SITE.playgroundDescription, path: '/playground' });
   }, []);
 
   const configRef = useRef(config);
@@ -382,15 +384,15 @@ export default function PlaygroundPage() {
       let mime: string;
       if (kind === 'html') {
         content = buildStandaloneHtml(result);
-        filename = `css-physics-${presetIdRef.current}-zero-js.html`;
+        filename = `inert-${presetIdRef.current}-zero-js.html`;
         mime = 'text/html';
       } else if (options.format === 'waapi') {
         content = result.waapi;
-        filename = `css-physics-${presetIdRef.current}.js`;
+        filename = `inert-${presetIdRef.current}.js`;
         mime = 'text/javascript';
       } else {
         content = result.css;
-        filename = `css-physics-${presetIdRef.current}.css`;
+        filename = `inert-${presetIdRef.current}.css`;
         mime = 'text/css';
       }
       const blob = new Blob([content], { type: `${mime};charset=utf-8` });
@@ -419,24 +421,16 @@ export default function PlaygroundPage() {
           <Link
             to="/"
             className="flex min-w-0 items-center gap-3 rounded-xl"
-            aria-label="CSS Physics Playground home"
+            aria-label="Inert home"
             title="Back to home"
           >
-            <div className="relative grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl border border-line bg-surface">
-              <div className="dot-grid absolute inset-0 opacity-70" aria-hidden="true" />
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-signal)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M4 7h16M4 17h16" strokeOpacity="0.35" />
-                <circle cx="9" cy="7" r="2.4" fill="var(--color-signal)" stroke="none" />
-                <circle cx="15" cy="17" r="2.4" fill="var(--color-velocity)" stroke="none" />
-                <path d="M11 7h4M9 17h4" strokeOpacity="0.7" />
-              </svg>
-            </div>
+            <BrandMark />
             <div className="min-w-0">
               <h1 className="truncate font-display text-[17px] font-semibold leading-tight text-ink">
-                CSS Physics Playground
+                Inert
               </h1>
               <p className="mt-0.5 truncate text-xs text-muted">
-                Author squashy. Ship declarative. The physics runtime never ships.
+                CSS Physics Playground. Author squashy, ship declarative.
               </p>
             </div>
           </Link>
