@@ -37,6 +37,13 @@ jobs:
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          # GITHUB_TOKEN cannot create a Pages site. Add a PAGES_TOKEN secret
+          # (PAT or GitHub App token with Pages + Administration write) to
+          # enable Pages automatically on the first run; otherwise enable it
+          # once in Settings -> Pages -> Source: GitHub Actions.
+          token: ${{ secrets.PAGES_TOKEN || github.token }}
+          enablement: ${{ secrets.PAGES_TOKEN != '' }}
 
       - name: Upload build artifact
         uses: actions/upload-pages-artifact@v3

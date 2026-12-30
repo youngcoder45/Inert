@@ -139,10 +139,17 @@ Examples:
 The repository includes `.github/workflows/deploy.yml`, which builds with `VITE_BASE_PATH=/inert/` and publishes `dist/` with the official Pages actions.
 
 1. Push the repository to `youngcoder45/inert` (or update `repoUrl`, `siteUrl`, `public/robots.txt`, `public/sitemap.xml`, `index.html`, and the workflow base path if your repository name differs).
-2. In GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+2. In GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**. Do this before the first workflow run.
 3. Push to `main` or run the workflow manually.
 
 The build automatically copies `index.html` to `404.html`, so unknown paths on a static host boot the app shell and render Inert's 404 page at the original URL. `public/.nojekyll` keeps the artifact untouched by Jekyll.
+
+**Troubleshooting `Get Pages site failed ... Not Found`**
+
+`actions/configure-pages` returns this when GitHub Pages has not been enabled for the repository yet, or when its source is still set to a branch instead of GitHub Actions. `GITHUB_TOKEN` cannot create the Pages site by itself. Fix it with one of these:
+
+- **Manual (recommended):** open **Settings → Pages**, set **Source** to **GitHub Actions**, then open the **Actions** tab, select the failed run, and choose **Re-run all jobs** (or push a new commit).
+- **Automatic first-run enablement:** create a repository secret named `PAGES_TOKEN` containing a PAT (classic `repo` scope) or a GitHub App token with `pages: write` and `administration: write`. The workflow passes this secret to `actions/configure-pages` with `enablement` turned on; if the secret is absent it falls back to `GITHUB_TOKEN` and expects Pages to be enabled manually.
 
 ### Any static host
 
