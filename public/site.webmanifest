@@ -1,0 +1,18 @@
+{
+  "name": "CSS Physics Playground",
+  "short_name": "CSS Physics",
+  "description": "A Verlet physics sandbox that records card motion and bakes it into CSS keyframes or WAAPI, with no runtime shipped.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1b1916",
+  "theme_color": "#1b1916",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

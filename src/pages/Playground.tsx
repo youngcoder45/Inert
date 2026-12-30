@@ -8,15 +8,17 @@ import type {
   RecordingData,
   SamplePoint,
   SimConfig,
-} from './types/physics';
-import { createBody, stepVerlet } from './engine/verlet';
-import { DEFAULT_PRESET, PRESETS, getPreset, nextCardSeed } from './engine/presets';
-import { bake } from './engine/baker';
-import Canvas from './components/Canvas';
-import SynthPanel, { type RosterItem } from './components/SynthPanel';
-import BakeOutput from './components/BakeOutput';
-import PreviewModal from './components/PreviewModal';
-import { buildStandaloneHtml } from './utils/exportHtml';
+} from '../types/physics';
+import { createBody, stepVerlet } from '../engine/verlet';
+import { DEFAULT_PRESET, PRESETS, getPreset, nextCardSeed } from '../engine/presets';
+import { bake } from '../engine/baker';
+import Canvas from '../components/Canvas';
+import SynthPanel, { type RosterItem } from '../components/SynthPanel';
+import BakeOutput from '../components/BakeOutput';
+import PreviewModal from '../components/PreviewModal';
+import { buildStandaloneHtml } from '../utils/exportHtml';
+import { Link } from '../router';
+import { SITE } from '../config/site';
 
 const FRAME_MS = 1000 / 60;
 const MAX_RECORD_MS = 2500;
@@ -77,27 +79,40 @@ const IconPlay = () => (
 
 /* -------------------------------- app ------------------------------- */
 
-export default function App() {
+export default function PlaygroundPage() {
+  // Deep links from the homepage footer: ?preset=<id>&format=css|waapi&fidelity=4..60.
+  const query = useMemo(() => new URLSearchParams(window.location.search), []);
+  const initialPreset = useMemo(() => getPreset(query.get('preset') ?? DEFAULT_PRESET.id), [query]);
   const initialConfig = useMemo<SimConfig>(
-    () => ({ ...DEFAULT_PRESET.config, masses: { ...DEFAULT_PRESET.config.masses } }),
-    [],
+    () => ({ ...initialPreset.config, masses: { ...initialPreset.config.masses } }),
+    [initialPreset],
   );
-  const [presetId, setPresetId] = useState(DEFAULT_PRESET.id);
+  const [presetId, setPresetId] = useState(initialPreset.id);
   const [config, setConfig] = useState<SimConfig>(initialConfig);
   const [roster, setRoster] = useState<RosterItem[]>(() =>
-    DEFAULT_PRESET.bodies.map((b) => ({ id: b.id, label: b.label, color: b.color })),
+    initialPreset.bodies.map((b) => ({ id: b.id, label: b.label, color: b.color })),
   );
   const [, setTick] = useState(0);
   const [isRecording, setIsRecording] = useState(false);
   const [recordMs, setRecordMs] = useState(0);
   const [recordingData, setRecordingData] = useState<RecordingData | null>(null);
-  const [options, setOptions] = useState<BakeOptions>({ fidelity: 12, format: 'css', reducedMotion: true });
+  const [options, setOptions] = useState<BakeOptions>(() => {
+    const format = query.get('format') === 'waapi' ? 'waapi' : 'css';
+    const requested = Number(query.get('fidelity'));
+    const fidelity =
+      Number.isFinite(requested) && requested > 0 ? Math.min(60, Math.max(4, Math.round(requested))) : 12;
+    return { fidelity, format, reducedMotion: true };
+  });
   const [previewOpen, setPreviewOpen] = useState(false);
 
+  useEffect(() => {
+    document.title = SITE.playgroundTitle;
+  }, []);
+
   const configRef = useRef(config);
-  const bodiesRef = useRef<Body[]>(DEFAULT_PRESET.bodies.map(createBody));
-  const presetNameRef = useRef(DEFAULT_PRESET.name);
-  const presetIdRef = useRef(DEFAULT_PRESET.id);
+  const bodiesRef = useRef<Body[]>(initialPreset.bodies.map(createBody));
+  const presetNameRef = useRef(initialPreset.name);
+  const presetIdRef = useRef(initialPreset.id);
   const recRef = useRef<LiveRecording | null>(null);
   const previewOpenRef = useRef(false);
   const dragIdRef = useRef<string | null>(null);
@@ -401,7 +416,12 @@ export default function App() {
       {/* top bar */}
       <header className="sticky top-0 z-30 border-b border-line bg-ground">
         <div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div className="flex min-w-0 items-center gap-3">
+          <Link
+            to="/"
+            className="flex min-w-0 items-center gap-3 rounded-xl"
+            aria-label="CSS Physics Playground home"
+            title="Back to home"
+          >
             <div className="relative grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl border border-line bg-surface">
               <div className="dot-grid absolute inset-0 opacity-70" aria-hidden="true" />
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-signal)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -419,7 +439,7 @@ export default function App() {
                 Author squashy. Ship declarative. The physics runtime never ships.
               </p>
             </div>
-          </div>
+          </Link>
           <div className="flex items-center gap-2">
             <button
               type="button"
