@@ -1,7 +1,7 @@
 # Graph Report - css_physics  (2026-12-30)
 
 ## Corpus Check
-- 34 files · ~21,847 words
+- 34 files · ~21,897 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 2, .webmanifest 1, .xml 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `27ce2e8d`
+- Built from commit: `4086d2ea`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

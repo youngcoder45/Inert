@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
-/** Redirect "/inert" to "/inert/" in dev and preview, matching static-host behavior. */
+/** Redirect "/Inert" to "/Inert/" in dev and preview, matching static-host behavior. */
 function baseTrailingSlashRedirect(): Plugin {
   let base = '/';
   const middleware = (req: IncomingMessage, res: ServerResponse, next: () => void) => {
@@ -50,9 +50,9 @@ function spa404Fallback(): Plugin {
   };
 }
 
-// Inert lives at https://youngcoder45.github.io/inert/. Override VITE_BASE_PATH
+// Inert lives at https://youngcoder45.github.io/Inert/. Override VITE_BASE_PATH
 // (for example VITE_BASE_PATH=/) when hosting at a domain root instead.
 export default defineConfig({
-  base: process.env.VITE_BASE_PATH || '/inert/',
+  base: process.env.VITE_BASE_PATH || '/Inert/',
   plugins: [react(), baseTrailingSlashRedirect(), spa404Fallback()],
 });

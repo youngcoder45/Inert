@@ -4,7 +4,7 @@
 
 Inert (formerly **CSS Physics Playground**) is a browser-based motion studio that turns bouncy physics into declarative CSS. Drag cards around a Verlet stage, record a take, and bake it into pure CSS `@keyframes`, a Web Animations API (WAAPI) snippet, or a standalone HTML page that runs with zero JavaScript.
 
-**Live demo:** [youngcoder45.github.io/inert](https://youngcoder45.github.io/inert/)
+**Live demo:** [youngcoder45.github.io/Inert](https://youngcoder45.github.io/Inert/)
 
 ![Inert homepage: Squash it. Bake it. Ship it.](public/og-image.png)
 
@@ -36,13 +36,13 @@ Requires Node.js 20 or newer.
 
 ```bash
 npm install
-npm run dev       # http://localhost:5173/inert/
+npm run dev       # http://localhost:5173/Inert/
 npm run build     # typecheck + production build into dist/
-npm run preview   # http://localhost:4173/inert/
+npm run preview   # http://localhost:4173/Inert/
 npm run typecheck
 ```
 
-Inert lives under the `/inert/` base path by default so it matches its GitHub Pages URL. To host it at a domain root or another path, set `VITE_BASE_PATH` at build time:
+Inert lives under the `/Inert/` base path by default so it matches its GitHub Pages URL. To host it at a domain root or another path, set `VITE_BASE_PATH` at build time:
 
 ```bash
 # Root deployment (https://example.com/)
@@ -56,18 +56,18 @@ The client router reads Vite's `BASE_URL`, so internal links and asset URLs foll
 
 ## Routes and endpoints
 
-Everything is served under the `/inert/` base in production.
+Everything is served under the `/Inert/` base in production.
 
 | App path | Deployed URL | What it is |
 | --- | --- | --- |
-| `/` | `/inert/` | Homepage: hero, about, presets, FAQ, endpoint index |
-| `/playground` | `/inert/playground` | Interactive Verlet studio |
-| `/404.html` | `/inert/404.html` | Static-host 404 fallback; renders the client 404 page |
-| `/sitemap.xml` | `/inert/sitemap.xml` | XML sitemap |
-| `/robots.txt` | `/inert/robots.txt` | Crawler rules and sitemap pointer |
-| `/site.webmanifest` | `/inert/site.webmanifest` | Web app manifest |
-| `/favicon.svg` | `/inert/favicon.svg` | Site icon |
-| `/og-image.png` | `/inert/og-image.png` | Social share card (1200×630) |
+| `/` | `/Inert/` | Homepage: hero, about, presets, FAQ, endpoint index |
+| `/playground` | `/Inert/playground` | Interactive Verlet studio |
+| `/404.html` | `/Inert/404.html` | Static-host 404 fallback; renders the client 404 page |
+| `/sitemap.xml` | `/Inert/sitemap.xml` | XML sitemap |
+| `/robots.txt` | `/Inert/robots.txt` | Crawler rules and sitemap pointer |
+| `/site.webmanifest` | `/Inert/site.webmanifest` | Web app manifest |
+| `/favicon.svg` | `/Inert/favicon.svg` | Site icon |
+| `/og-image.png` | `/Inert/og-image.png` | Social share card (1200×630) |
 
 ### Playground query parameters
 
@@ -82,8 +82,8 @@ The studio reads deep-link parameters on load:
 Examples:
 
 ```text
-/inert/playground?preset=jelly
-/inert/playground?preset=fan&format=waapi&fidelity=48
+/Inert/playground?preset=jelly
+/Inert/playground?preset=fan&format=waapi&fidelity=48
 ```
 
 ## How the bake works
@@ -136,9 +136,11 @@ Examples:
 
 ### GitHub Pages (recommended)
 
-The repository includes `.github/workflows/deploy.yml`, which builds with `VITE_BASE_PATH=/inert/` and publishes `dist/` with the official Pages actions.
+The repository includes `.github/workflows/deploy.yml`, which builds with `VITE_BASE_PATH=/Inert/` and publishes `dist/` with the official Pages actions.
 
-1. Push the repository to `youngcoder45/inert` (or update `repoUrl`, `siteUrl`, `public/robots.txt`, `public/sitemap.xml`, `index.html`, and the workflow base path if your repository name differs).
+GitHub Pages project-site paths are case-sensitive and follow the repository name. This repository is `Inert`, so the live URL is `https://youngcoder45.github.io/Inert/`. Keep `VITE_BASE_PATH`, `siteUrl`, the sitemap, robots file, `index.html` URLs, and workflow base aligned with that casing. Renaming the repository to lowercase `inert` also requires changing those values to `/inert/`.
+
+1. Push the repository to `youngcoder45/Inert` (or update `repoUrl`, `siteUrl`, `public/robots.txt`, `public/sitemap.xml`, `index.html`, and the workflow base path if your repository name differs).
 2. In GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**. Do this before the first workflow run.
 3. Push to `main` or run the workflow manually.
 
@@ -157,7 +159,7 @@ The build automatically copies `index.html` to `404.html`, so unknown paths on a
 npm run build
 ```
 
-Upload `dist/`. The default output targets `/inert/`; rebuild with `VITE_BASE_PATH=/` for a root deployment. Configure the host to serve `404.html` (or rewrite unknown paths to `index.html`) so client routes resolve.
+Upload `dist/`. The default output targets `/Inert/`; rebuild with `VITE_BASE_PATH=/` for a root deployment. Configure the host to serve `404.html` (or rewrite unknown paths to `index.html`) so client routes resolve.
 
 ## Accessibility and performance
 

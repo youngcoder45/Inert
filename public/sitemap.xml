@@ -1,37 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://youngcoder45.github.io/inert/</loc>
+    <loc>https://youngcoder45.github.io/Inert/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://youngcoder45.github.io/inert/playground</loc>
+    <loc>https://youngcoder45.github.io/Inert/playground</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://youngcoder45.github.io/inert/playground?preset=bento</loc>
+    <loc>https://youngcoder45.github.io/Inert/playground?preset=bento</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://youngcoder45.github.io/inert/playground?preset=stack</loc>
+    <loc>https://youngcoder45.github.io/Inert/playground?preset=stack</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://youngcoder45.github.io/inert/playground?preset=fan</loc>
+    <loc>https://youngcoder45.github.io/Inert/playground?preset=fan</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://youngcoder45.github.io/inert/playground?preset=jelly</loc>
+    <loc>https://youngcoder45.github.io/Inert/playground?preset=jelly</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
